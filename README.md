@@ -46,6 +46,24 @@ Entradas ausentes, de tipo errado, fora do intervalo ou desconhecidas são rejei
 
 Os pesos e as faixas são inventados para estudo e não representam nenhum modelo real.
 
+## Política simulada
+
+O módulo [`src/credit_policy/domain/politica.py`](src/credit_policy/domain/politica.py) aplica regras versionadas sobre o score e o comprometimento fictícios e devolve um de três resultados simulados: aprovado, revisão manual ou recusado.
+
+A versão `1.0.0` tem estas regras, todas fictícias:
+
+| Código | Condição | Resultado |
+| --- | --- | --- |
+| `REC-01` | score na faixa baixo | recusado |
+| `REC-02` | comprometimento acima de 70% | recusado |
+| `REV-01` | score na faixa médio | revisão manual |
+| `REV-02` | comprometimento acima de 50% | revisão manual |
+| `APR-01` | score na faixa bom ou excelente | aprovado |
+
+Todas as regras são avaliadas e prevalece a mais restritiva entre as acionadas (recusado > revisão manual > aprovado). Se nenhuma disparar, vale o resultado padrão declarado na versão. Cada decisão registra a versão da política, o score, a faixa e uma cópia das regras acionadas.
+
+Versões publicadas são imutáveis: o catálogo recusa outro conteúdo sob um número de versão já registrado, então reaplicar a versão de uma decisão antiga reproduz exatamente o mesmo resultado, mesmo depois que versões novas entram.
+
 ## Desenvolvimento
 
 Requer Python 3.12.

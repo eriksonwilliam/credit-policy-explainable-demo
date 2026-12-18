@@ -1,6 +1,6 @@
 [project]
 name = "credit-policy-explainable-demo"
-version = "0.1.0"
+version = "1.0.0"
 description = "Demo educacional de política de crédito explicável com dados fictícios."
 readme = "README.md"
 requires-python = ">=3.12"

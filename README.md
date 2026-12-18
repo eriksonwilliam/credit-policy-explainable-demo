@@ -64,6 +64,57 @@ Todas as regras são avaliadas e prevalece a mais restritiva entre as acionadas 
 
 Versões publicadas são imutáveis: o catálogo recusa outro conteúdo sob um número de versão já registrado, então reaplicar a versão de uma decisão antiga reproduz exatamente o mesmo resultado, mesmo depois que versões novas entram.
 
+## Explicação
+
+O módulo [`src/credit_policy/domain/explicacao.py`](src/credit_policy/domain/explicacao.py) traduz uma decisão simulada em até três motivos em linguagem clara, com uma orientação genérica sobre o que mudaria o cenário hipotético.
+
+- Os motivos vêm só das regras acionadas que determinaram o resultado, na ordem da política. Uma regra mais branda que também disparou, como score alto numa recusa, não vira motivo.
+- Os textos ficam num catálogo por versão da política e não citam limites, pontos nem variáveis sensíveis.
+- Nenhum texto promete aprovação futura nem dá aconselhamento financeiro.
+
+Exemplos com perfis fictícios e a política `1.0.0`:
+
+**Aprovado**: renda de R$ 6.500,00, comprometimento de 25%, nenhum atraso e 48 meses de relacionamento.
+
+```text
+A simulação resultou em aprovação.
+
+Motivos principais:
+- A pontuação simulada ficou numa faixa alta, sem outro fator que pedisse cautela.
+
+Política 1.0.0. Resultado simulado com dados fictícios. Não é uma decisão de crédito real.
+```
+
+**Revisão manual**: renda de R$ 2.500,00, comprometimento de 40%, 1 atraso e 12 meses de relacionamento.
+
+```text
+A simulação indicou que o caso precisa de revisão manual.
+
+Motivos principais:
+- A pontuação simulada ficou numa faixa intermediária.
+
+O que mudaria o cenário hipotético:
+- Um histórico simulado sem atrasos e um relacionamento mais longo tendem a elevar a pontuação.
+
+Política 1.0.0. Resultado simulado com dados fictícios. Não é uma decisão de crédito real.
+```
+
+**Recusado**: renda de R$ 1.500,00, comprometimento de 80%, 5 atrasos e 3 meses de relacionamento.
+
+```text
+A simulação resultou em recusa.
+
+Motivos principais:
+- A pontuação simulada ficou na faixa mais baixa.
+- Uma parte muito grande da renda fictícia já está comprometida com dívidas.
+
+O que mudaria o cenário hipotético:
+- Um histórico simulado sem atrasos e um relacionamento mais longo tendem a elevar a pontuação.
+- Reduzir a parte da renda comprometida com dívidas tende a melhorar o cenário.
+
+Política 1.0.0. Resultado simulado com dados fictícios. Não é uma decisão de crédito real.
+```
+
 ## Desenvolvimento
 
 Requer Python 3.12.

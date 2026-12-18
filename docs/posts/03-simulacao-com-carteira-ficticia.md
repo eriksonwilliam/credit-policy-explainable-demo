@@ -8,7 +8,7 @@
 
 ## Por que simular antes de mudar
 
-Mudar uma regra da política parece local: sobe um limite aqui, desce uma faixa ali. O efeito, porém, aparece na carteira inteira e quase nunca onde se espera. A demo trata toda mudança como uma versão candidata e a compara com a versão atual sobre a mesma carteira antes de adotá-la.
+Mudar uma regra da política parece local: sobe um limite aqui, desce uma faixa ali. O efeito, porém, aparece na carteira inteira, e só olhando para ela dá para confirmar que caiu onde se esperava. A demo trata toda mudança como uma versão candidata e a compara com a versão atual sobre a mesma carteira antes de adotá-la.
 
 ## Carteira sintética e reproduzível
 

@@ -134,6 +134,16 @@ def test_decisao_registra_versao_score_e_regras_como_estavam() -> None:
     assert not decisao.por_padrao
 
 
+def test_regras_determinantes_sao_as_que_impoem_o_resultado() -> None:
+    decisao = POLITICA_V1.decidir(PERFIL_EDU_FICTICIO)
+
+    assert [r.codigo for r in decisao.regras_determinantes] == ["REC-02"]
+    assert POLITICA_V1.decidir(PERFIL_BRUNO_FICTICIO).regras_determinantes == (
+        RegraAcionada("REC-01", "score na faixa baixo", RECUSADO),
+        RegraAcionada("REC-02", "comprometimento acima de 70%", RECUSADO),
+    )
+
+
 def test_sem_regra_acionada_vale_o_resultado_padrao_da_versao() -> None:
     politica = PoliticaVersao(
         "0.1.0", (RegraComprometimentoAcima("REC-99", "acima de 90%", RECUSADO, 90),), REVISAO

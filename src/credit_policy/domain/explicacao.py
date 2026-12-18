@@ -98,17 +98,13 @@ def explicar(
 ) -> Explicacao:
     """Explica a decisão pelas regras acionadas que determinaram o resultado.
 
-    Impacto aqui é o resultado que a regra impõe: só as regras com o mesmo
-    resultado da decisão a explicam. Uma regra mais branda que também disparou
-    (por exemplo, score alto numa recusa) não é motivo da recusa. O desempate
-    segue a ordem das regras na política.
+    Impacto aqui é o resultado que a regra impõe: só as regras determinantes
+    da decisão viram motivo, na ordem da política.
     """
     if decisao.versao_politica not in textos_por_versao:
         raise TextoNaoEncontradoError(f"versão {decisao.versao_politica} sem textos de explicação")
     textos = textos_por_versao[decisao.versao_politica]
-    determinantes = [
-        regra for regra in decisao.regras_acionadas if regra.resultado is decisao.resultado
-    ][:MAXIMO_MOTIVOS]
+    determinantes = decisao.regras_determinantes[:MAXIMO_MOTIVOS]
     sem_texto = [regra.codigo for regra in determinantes if regra.codigo not in textos]
     if sem_texto:
         raise TextoNaoEncontradoError(

@@ -158,6 +158,26 @@ Carteira sintética com 1000 perfis fictícios.
 | total alterado | 18 (1,8%) |
 <!-- exemplo-simulacao:fim -->
 
+## Auditoria
+
+Cada decisão simulada pode ser registrada numa trilha que serve para revisão posterior sem depender do estado atual da política.
+
+- [`domain/auditoria.py`](src/credit_policy/domain/auditoria.py): `RegistroAuditoria` é uma cópia completa do que foi decidido e exibido: entradas fictícias, score, faixa, versão da política, regras acionadas, resultado, motivos exibidos e carimbo de tempo em UTC. Ele é serializado como uma linha JSON, que é o log da demo.
+- [`application/auditoria.py`](src/credit_policy/application/auditoria.py): `ServicoAuditoria` registra uma decisão, consulta o histórico por identificador fictício e reexecuta um registro com a versão gravada nele, apontando divergências campo a campo.
+- [`application/ports.py`](src/credit_policy/application/ports.py): portas `Relogio` e `RepositorioAuditoria`. A demo usa os adapters de [`infrastructure/memoria.py`](src/credit_policy/infrastructure/memoria.py): uma trilha em memória, que só acrescenta registros, e o relógio do sistema em UTC.
+
+Garantias:
+
+- Reexecutar um registro, inclusive restaurado a partir da linha de log, reproduz o mesmo score, resultado, regras e motivos.
+- Versões novas da política não mudam registros antigos: o registro guarda a versão, e o catálogo recusa outro conteúdo sob uma versão já publicada.
+- O identificador precisa seguir o padrão sintético `FICT-<número>`, e o log só contém as variáveis fictícias do score, sem nome, documento ou variável sensível.
+
+Exemplo de linha de log:
+
+```json
+{"entradas": {"atrasos_simulados_12_meses": 1, "comprometimento_percentual": 40, "renda_mensal_centavos": 250000, "tempo_relacionamento_meses": 12}, "faixa_score": "médio", "identificador": "FICT-0001", "momento": "2026-01-15T12:00:00Z", "motivos": ["A pontuação simulada ficou numa faixa intermediária."], "regras_acionadas": [{"codigo": "REV-01", "descricao": "score na faixa médio", "resultado": "revisão manual"}], "resultado": "revisão manual", "score": 560, "versao_politica": "1.0.0"}
+```
+
 ## Desenvolvimento
 
 Requer Python 3.12.

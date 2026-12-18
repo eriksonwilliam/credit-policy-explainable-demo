@@ -23,6 +23,10 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "--cov=credit_policy --cov-branch --cov-report=term-missing"
 
+[tool.coverage.run]
+# Arquivo só de tipos (portas como Protocol): nada executa ali.
+omit = ["*/ports.py"]
+
 [tool.coverage.report]
 fail_under = 100
 exclude_lines = ["pragma: no cover", "^\\s*\\.\\.\\.$"]

@@ -28,3 +28,32 @@ Todos os solicitantes, rendas, scores, dívidas e decisões usados neste reposit
 ## Como acompanhar
 
 As issues organizam o trabalho por tema, com objetivo, escopo, fora de escopo e critérios de aceite.
+
+## Score simulado
+
+O módulo [`src/credit_policy/domain/score.py`](src/credit_policy/domain/score.py) calcula um score de 0 a 1000 a partir de quatro variáveis fictícias:
+
+| Variável | Intervalo aceito | Pontos máximos |
+| --- | --- | --- |
+| `renda_mensal_centavos` | 0 a 10.000.000 (R$ 100.000,00) | 250 |
+| `comprometimento_percentual` | 0 a 100 | 250 |
+| `atrasos_simulados_12_meses` | 0 a 12 | 250 |
+| `tempo_relacionamento_meses` | 0 a 600 | 150 |
+
+O score é a soma de 100 pontos base com a contribuição de cada variável, definida por faixas fixas. Toda a aritmética é inteira, então as mesmas entradas geram sempre o mesmo resultado, e o próprio resultado verifica que as contribuições somam o score. As faixas de score são: baixo (0–399), médio (400–599), bom (600–799) e excelente (800–1000).
+
+Entradas ausentes, de tipo errado, fora do intervalo ou desconhecidas são rejeitadas com `ValidacaoError`, que lista todos os problemas de uma vez.
+
+Os pesos e as faixas são inventados para estudo e não representam nenhum modelo real.
+
+## Desenvolvimento
+
+Requer Python 3.12.
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/ruff check src tests && .venv/bin/ruff format --check src tests
+.venv/bin/mypy
+.venv/bin/pytest   # falha abaixo de 100% de cobertura de linha e branch
+```

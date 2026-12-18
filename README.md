@@ -115,6 +115,49 @@ O que mudaria o cenário hipotético:
 Política 1.0.0. Resultado simulado com dados fictícios. Não é uma decisão de crédito real.
 ```
 
+## Simulação
+
+O módulo [`src/credit_policy/domain/simulacao.py`](src/credit_policy/domain/simulacao.py) compara versões da política sobre uma carteira sintética antes de adotar qualquer mudança.
+
+- `gerar_carteira(semente, tamanho)` cria perfis com um gerador de semente própria. A mesma semente gera sempre a mesma carteira. Para cada variável, sorteia primeiro uma faixa e depois um valor dentro dela, para que todas as faixas apareçam.
+- Os perfis têm só um identificador sequencial (`FICT-0001`, …) e as quatro variáveis fictícias do score. Não há nome, documento nem qualquer atributo de pessoa real.
+- `comparar(carteira, base, candidata)` resume as diferenças em tabelas: distribuição por resultado, por faixa de score e resultado, por motivo principal (a primeira regra determinante) e as mudanças de resultado perfil a perfil.
+
+Exemplo: semente `2026`, 1.000 perfis, comparando a `1.0.0` com uma candidata fictícia que só sobe o limite da `REV-02` de 50% para 60%.
+
+<!-- exemplo-simulacao:inicio -->
+Carteira sintética com 1000 perfis fictícios.
+
+| Resultado | 1.0.0 | 1.1.0-candidata | Diferença |
+| --- | ---: | ---: | ---: |
+| aprovado | 284 (28,4%) | 302 (30,2%) | +18 |
+| revisão manual | 361 (36,1%) | 343 (34,3%) | -18 |
+| recusado | 355 (35,5%) | 355 (35,5%) | +0 |
+
+| Faixa de score / resultado | 1.0.0 | 1.1.0-candidata | Diferença |
+| --- | ---: | ---: | ---: |
+| baixo / recusado | 216 (21,6%) | 216 (21,6%) | +0 |
+| médio / revisão manual | 311 (31,1%) | 311 (31,1%) | +0 |
+| médio / recusado | 104 (10,4%) | 104 (10,4%) | +0 |
+| bom / aprovado | 208 (20,8%) | 226 (22,6%) | +18 |
+| bom / revisão manual | 50 (5,0%) | 32 (3,2%) | -18 |
+| bom / recusado | 35 (3,5%) | 35 (3,5%) | +0 |
+| excelente / aprovado | 76 (7,6%) | 76 (7,6%) | +0 |
+
+| Motivo principal | 1.0.0 | 1.1.0-candidata | Diferença |
+| --- | ---: | ---: | ---: |
+| APR-01 | 284 (28,4%) | 302 (30,2%) | +18 |
+| REC-01 | 216 (21,6%) | 216 (21,6%) | +0 |
+| REC-02 | 139 (13,9%) | 139 (13,9%) | +0 |
+| REV-01 | 311 (31,1%) | 311 (31,1%) | +0 |
+| REV-02 | 50 (5,0%) | 32 (3,2%) | -18 |
+
+| Mudança de resultado | Perfis |
+| --- | ---: |
+| revisão manual → aprovado | 18 |
+| total alterado | 18 (1,8%) |
+<!-- exemplo-simulacao:fim -->
+
 ## Desenvolvimento
 
 Requer Python 3.12.

@@ -87,6 +87,15 @@ class Decisao:
     regras_acionadas: tuple[RegraAcionada, ...]
 
     @property
+    def regras_determinantes(self) -> tuple[RegraAcionada, ...]:
+        """Regras acionadas que impõem o próprio resultado da decisão.
+
+        Uma regra mais branda que também disparou (por exemplo, score alto numa
+        recusa) não determina a recusa. A ordem é a das regras na política.
+        """
+        return tuple(r for r in self.regras_acionadas if r.resultado is self.resultado)
+
+    @property
     def por_padrao(self) -> bool:
         """Verdadeiro quando nenhuma regra disparou e valeu o resultado padrão."""
         return not self.regras_acionadas

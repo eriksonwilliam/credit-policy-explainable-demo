@@ -178,6 +178,14 @@ Exemplo de linha de log:
 {"entradas": {"atrasos_simulados_12_meses": 1, "comprometimento_percentual": 40, "renda_mensal_centavos": 250000, "tempo_relacionamento_meses": 12}, "faixa_score": "médio", "identificador": "FICT-0001", "momento": "2026-01-15T12:00:00Z", "motivos": ["A pontuação simulada ficou numa faixa intermediária."], "regras_acionadas": [{"codigo": "REV-01", "descricao": "score na faixa médio", "resultado": "revisão manual"}], "resultado": "revisão manual", "score": 560, "versao_politica": "1.0.0"}
 ```
 
+## Posts
+
+Notas técnicas curtas, com exemplos só de perfis fictícios e as limitações de cada peça:
+
+- [Score simplificado: o que ele mostra e o que ele esconde](docs/posts/01-score-simplificado.md) (#1)
+- [Motivos de decisão em linguagem clara](docs/posts/02-motivos-em-linguagem-clara.md) (#3)
+- [Simulação de políticas com carteira fictícia](docs/posts/03-simulacao-com-carteira-ficticia.md) (#4)
+
 ## Desenvolvimento
 
 Requer Python 3.12.
